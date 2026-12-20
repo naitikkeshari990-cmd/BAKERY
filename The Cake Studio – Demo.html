@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Cake Studio – Demo</title>
+<meta name="claude:search" content="Interactive demo website for a boutique cake bakery called The Cake Studio. Browse cakes, customise a cake, request a pickup, and switch to a simple owner dashboard to manage orders and customers. Soft cream and pink design. Demo only, no real orders.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EE;--beige:#EFE3D3;--pink:#F4D9D6;--rose:#B5646C;--brown:#5A3E36;--ink:#3A2A25;--card:#fff;--line:#E8DACA;--ok:#4C8A5B;--warn:#C58A2B;--bad:#B5483F;
+--shadow:0 10px 30px rgba(90,62,54,.10);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#FBF6EE;--ink:#3A2A25}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);color:var(--brown);line-height:1.1;margin:0 0 .4em;font-weight:600}
+h1{font-size:clamp(2.6rem,7vw,4.8rem)}h2{font-size:clamp(2rem,4vw,2.8rem)}h3{font-size:1.5rem}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font-weight:700;cursor:pointer;background:var(--brown);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--rose)}
+.btn.alt{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 2px var(--brown)}
+.btn.alt:hover{background:var(--pink);color:var(--brown)}
+.btn.sm{padding:10px 18px;font-size:.92rem}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--brown)}
+nav.main{display:flex;gap:22px;align-items:center;font-weight:500}
+nav.main a:hover,nav.main a.on{color:var(--rose)}
+.owner-link{font-size:.9rem;padding:8px 16px;border-radius:999px;background:var(--beige)}
+.menu-b{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer}
+@media(max-width:760px){.menu-b{display:block}nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0}
+.hero p{font-size:1.2rem;max-width:30em}
+.hero .art{background:var(--pink);border-radius:48% 48% 24px 24px/38% 38% 24px 24px;padding:28px;box-shadow:var(--shadow)}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}.hero .art{order:-1;max-width:380px;margin:auto}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.cake{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.cake svg{display:block;width:100%;height:auto}
+.cake .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cake .p{color:var(--rose);font-weight:700}
+.cake .acts{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.cake .acts .btn{flex:1;padding:10px 8px;font-size:.88rem;text-align:center}
+.note{font-size:.8rem;opacity:.7}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cat{border-radius:26px;padding:36px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:transform .2s}
+.cat:hover{transform:translateY(-4px)}
+@media(max-width:640px){.cats{grid-template-columns:1fr}}
+.band{background:var(--beige)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.quote{background:var(--cream);padding:26px;border-radius:22px}
+.quote p{font-family:var(--serif);font-size:1.3rem;line-height:1.35;margin:0 0 12px}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.insta svg{width:100%;height:auto;border-radius:16px;display:block}
+@media(max-width:700px){.insta{grid-template-columns:repeat(3,1fr)}}
+footer{background:var(--brown);color:#F6E9DC;padding:48px 0 90px}
+footer h3{color:#fff}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#25A55F;color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:var(--shadow);z-index:30}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:28px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.field{margin-bottom:22px}
+.field>label,.lab{display:block;font-weight:700;margin-bottom:8px;color:var(--brown)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--pink);border-color:var(--rose);color:var(--brown);font-weight:700}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--rose)}
+input[type=text],input[type=tel],input[type=date],textarea,select{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+textarea{min-height:90px}
+.sum{position:sticky;top:90px}
+.sum dl{margin:0}.sum dt{font-size:.8rem;opacity:.65;margin-top:10px}.sum dd{margin:0;font-weight:700}
+.demo{background:var(--pink);border-radius:12px;padding:10px 14px;font-size:.9rem;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;z-index:60;max-width:90vw;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(58,42,37,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal .card{max-width:460px;width:100%}
+/* admin */
+body.admin{font-size:19px;background:#F7F1E8}
+.ahead{background:var(--brown);color:#fff;padding:14px 0}
+.ahead .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ahead .logo{color:#fff;font-size:1.4rem}
+.ahead a.btn{background:#fff;color:var(--brown)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 30px}
+.stat{background:#fff;border-radius:20px;padding:18px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:2.6rem;font-family:var(--serif);color:var(--rose);line-height:1}
+.acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.acard{background:#fff;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:var(--shadow);font-weight:700;font-size:1.3rem;cursor:pointer;border:3px solid transparent;color:var(--brown)}
+.acard:hover{border-color:var(--rose)}
+.acard span{display:block;font-size:2.8rem;margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:700;font-size:.9rem;background:var(--beige)}
+.s-New{background:#FFE1B8}.s-Wait{background:#FCE3A6}.s-Conf{background:#CDE8D2}.s-Prep{background:#D8DDF5}.s-Ready{background:#B9E3C4}.s-Done{background:#E4E4E4}.s-Rej{background:#F3C3BD}
+.order{background:#fff;border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.order .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.order .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 20px;margin:12px 0}
+.order .info small{opacity:.65;display:block;font-size:.75rem}
+.abtn{border:0;border-radius:16px;padding:16px 22px;font-weight:700;font-size:1rem;cursor:pointer;color:#fff;min-height:54px}
+.abtn.g{background:var(--ok)}.abtn.r{background:var(--bad)}.abtn.n{background:var(--brown)}.abtn.l{background:var(--beige);color:var(--brown)}
+.back{display:inline-block;margin:20px 0 6px;font-weight:700;color:var(--rose);cursor:pointer;background:none;border:0;font-size:1.05rem}
+table.t{width:100%;border-collapse:collapse}.t td,.t th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tw{overflow-x:auto}
+.price-in{width:110px!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ===== BRAND (edit here) ===== */
+const BRAND={name:"The Cake Studio",tagline:"Made with Love, Baked for Your Moments.",phone:"+91 00000 00000",wa:"910000000000",email:"hello@example.com",addr:"12 Sample Street, Your City",hours:"Daily 9:00 am – 8:00 pm"};
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+/* ===== DATA (demo) ===== */
+let CAKES=[
+["Chocolate Cake",650,"Dark cocoa sponge, silky ganache.","#F6DCD2","#5B3A2E","#3B2219",["#C9976B","#F2D7B6"],1],
+["Black Forest",700,"Cherries, cream and chocolate shavings.","#F4D9D6","#5B3A2E","#FFF6EE",["#B3263A","#3B2219"],1],
+["White Forest",720,"Vanilla sponge with white chocolate curls.","#EFE3D3","#F4E6CF","#FFFFFF",["#B3263A","#FFFFFF"],1],
+["Pineapple Cake",600,"Light sponge with fresh pineapple.","#F7E8B8","#F6E3A1","#FFF8E6",["#E9B72E","#F4D35E"],1],
+["Strawberry Cake",650,"Strawberry cream and fresh berries.","#F9D2D6","#F7C4CB","#FFF1F2",["#D93A55","#F0788A"],1],
+["Vanilla Cake",550,"Classic, soft and buttery.","#EFE3D3","#F5E3BF","#FFFDF7",["#E8C98C","#FFFFFF"],0],
+["Red Velvet",800,"Cream cheese frosting, deep red crumb.","#F2D0CF","#A8333F","#FFF6EE",["#A8333F","#FFFFFF"],1],
+["Butterscotch",680,"Caramel crunch and butterscotch cream.","#F4E1C2","#E2B66E","#F6DDA8",["#B97A2A","#E9B960"],0],
+["Photo Cake",900,"Your favourite photo, printed on the cake.","#E9E2F0","#F5E3BF","#FFFFFF",["#B5646C","#F4D9D6"],0],
+["Birthday Special",850,"Rainbow sprinkles and a candle.","#FBE3C8","#F7C4CB","#FFFFFF",["#6AB7D8","#F2C94C","#E9718B"],2],
+["Anniversary Special",1100,"Two tiers, roses and gold touches.","#F4D9D6","#FFFFFF","#FFF6EE",["#D98E94","#E7C26B"],3],
+["Custom Designer Cake",1500,"Made to your design. Price on request.","#EFE3D3","#D9A7A7","#FFF3EA",["#B5646C","#E7C26B","#FFFFFF"],3]
+].map((c,i)=>({id:i,name:c[0],price:c[1],desc:c[2],bg:c[3],base:c[4],frost:c[5],deco:c[6],style:c[7],on:true}));
+function cakeSVG(c,o){o=o||{};const base=o.base||c.base,fr=o.frost||c.frost,d=c.deco,tier=c.style==3;
+let s=`<svg viewBox="0 0 200 200" role="img" aria-label="${c.name}"><rect width="200" height="200" fill="${c.bg}"/><ellipse cx="100" cy="168" rx="82" ry="9" fill="#fff" opacity=".7"/>`;
+const layer=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${base}"/><rect x="${x-3}" y="${y-8}" width="${w+6}" height="20" rx="10" fill="${fr}"/>`+[0.2,0.45,0.7].map(k=>`<rect x="${x+w*k}" y="${y+8}" width="9" height="${14+k*20}" rx="4.5" fill="${fr}"/>`).join("");
+if(tier){s+=layer(40,118,120,46)+layer(62,84,76,40)}else{s+=layer(40,110,120,54)+layer(58,76,84,40)}
+const ty=tier?78:70;
+for(let i=0;i<5;i++)s+=`<circle cx="${70+i*15}" cy="${ty}" r="6" fill="${d[i%d.length]}"/>`;
+if(c.style==2)s+=`<rect x="97" y="40" width="6" height="26" rx="2" fill="#6AB7D8"/><ellipse cx="100" cy="35" rx="4" ry="7" fill="#F2994A"/>`;
+if(c.name=="Photo Cake")s+=`<rect x="80" y="82" width="40" height="30" rx="4" fill="#fff" stroke="${d[0]}" stroke-width="3"/><circle cx="100" cy="94" r="6" fill="${d[1]}"/>`;
+return s+"</svg>"}
+let ORDERS=[
+{id:"CS-1042",cust:"Ananya Sharma",ph:"98765 43210",cake:"Red Velvet",opt:"1 kg, heart design, \"Happy Anniversary\"",date:"2026-12-22",time:"4:00 pm",adv:"Paid ₹300",st:"New Request"},
+{id:"CS-1041",cust:"Rahul Verma",ph:"91234 56780",cake:"Photo Cake",opt:"2 kg, photo upload, \"Dadi 70\"",date:"2026-12-23",time:"11:00 am",adv:"Not paid yet",st:"Waiting for Approval"},
+{id:"CS-1040",cust:"Priya Singh",ph:"99887 76655",cake:"Chocolate Cake",opt:"500 g, round, no message",date:"2026-12-21",time:"5:30 pm",adv:"Paid ₹200",st:"Confirmed"},
+{id:"CS-1039",cust:"Mohit Gupta",ph:"90123 45678",cake:"Birthday Special",opt:"1.5 kg, rainbow, \"Happy Birthday Riya\"",date:"2026-12-21",time:"1:00 pm",adv:"Paid ₹400",st:"Preparing"},
+{id:"CS-1038",cust:"Sneha Patel",ph:"97000 11122",cake:"Black Forest",opt:"1 kg, round",date:"2026-12-20",time:"6:00 pm",adv:"Paid ₹300",st:"Ready for Pickup"},
+{id:"CS-1037",cust:"Ananya Sharma",ph:"98765 43210",cake:"Strawberry Cake",opt:"500 g, round",date:"2026-12-12",time:"3:00 pm",adv:"Paid in full",st:"Completed"}];
+const CUSTS=[["Ananya Sharma","98765 43210"],["Rahul Verma","91234 56780"],["Priya Singh","99887 76655"],["Mohit Gupta","90123 45678"],["Sneha Patel","97000 11122"],["Vikram Rao","96543 21098"]];
+const SC={"New Request":"s-New","Waiting for Approval":"s-Wait","Confirmed":"s-Conf","Preparing":"s-Prep","Ready for Pickup":"s-Ready","Completed":"s-Done","Rejected":"s-Rej"};
+const $=s=>document.querySelector(s);
+const ADMIN=["admin","orders","manage","prices","customers","calendar","info"];
+let ST={custom:{flavour:"Chocolate",weight:"1 kg",design:"Round",colour:"Blush Pink",msg:"",occ:"Birthday",date:"",time:"",file:""},ofilter:"All",q:"",slot:"",menu:false};
+const route=()=>(location.hash.replace("#","")||"home");
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)}
+function modal(h){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card" role="dialog">${h}<p><button class="btn" id="mx">Close</button></p></div>`;document.body.append(m);m.querySelector("#mx").onclick=()=>m.remove()}
+const logo=()=>`<a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="17" width="22" height="11" rx="4" fill="#B5646C"/><rect x="4" y="13" width="26" height="8" rx="4" fill="#F4D9D6"/><rect x="16" y="5" width="2.4" height="8" rx="1" fill="#5A3E36"/><ellipse cx="17.2" cy="4" rx="2" ry="3" fill="#E7C26B"/></svg>${BRAND.name}</a>`;
+/* ===== CUSTOMER VIEWS ===== */
+function shell(inner){const r=route();const L=[["home","Home"],["cakes","Cakes"],["customize","Customize"],["book","Book Pickup"]];
+return `<header class="top"><div class="wrap">${logo()}<button class="menu-b" aria-label="Menu" onclick="ST.menu=!ST.menu;document.querySelector('nav.main').classList.toggle('open')">☰</button><nav class="main">${L.map(l=>`<a href="#${l[0]}" class="${r==l[0]?"on":""}">${l[1]}</a>`).join("")}<a class="owner-link" href="#admin">Owner login (demo)</a></nav></div></header>${inner}
+<footer><div class="wrap"><h3>${BRAND.name}</h3><p>${BRAND.addr}<br>${BRAND.hours}<br>${BRAND.phone} · ${BRAND.email}</p><p class="note">Demo website. Prices and details are samples. Pickup only. Orders on this demo are not real.</p></div></footer><a class="wa" href="https://wa.me/${BRAND.wa}" target="_blank" rel="noopener">WhatsApp us</a>`}
+const card=c=>`<article class="cake">${cakeSVG(c)}<div class="b"><h3>${c.name}</h3><div class="p">From ${money(c.price)} <span class="note">demo price</span></div><div>${c.desc}</div><div class="acts"><button class="btn alt sm" onclick="detail(${c.id})">View Details</button><a class="btn sm" href="#customize" onclick="ST.custom.flavour='${c.name.split(" ")[0]}'">Customize</a></div></div></article>`;
+function detail(i){const c=CAKES[i];modal(`<h2>${c.name}</h2>${cakeSVG(c)}<p>${c.desc}</p><p class="p"><b>From ${money(c.price)}</b> (demo price, owner can change)</p>`)}
+function home(){const av=CAKES.filter(c=>c.on);return shell(`<div class="wrap"><div class="hero"><div><h1>Made with Love, Baked for Your Moments.</h1><p>Celebrate every special moment with cakes made just for you.</p><div class="row"><a class="btn" href="#cakes">Explore Cakes</a><a class="btn alt" href="#customize">Customize Your Cake</a></div></div><div class="art">${cakeSVG(CAKES[10])}</div></div></div>
+<section><div class="wrap"><h2>Popular cakes</h2><div class="grid">${av.slice(0,4).map(card).join("")}</div><p style="text-align:center;margin-top:30px"><a class="btn alt" href="#cakes">See all cakes</a></p></div></section>
+<section class="band"><div class="wrap"><div class="cats"><a class="cat" href="#cakes" style="background:#F4D9D6"><h2>Birthday cakes</h2><p>Sprinkles, candles and your child’s favourite flavour.</p></a><a class="cat" href="#cakes" style="background:#fff"><h2>Anniversary cakes</h2><p>Elegant tiers for the two of you.</p></a></div></div></section>
+<section><div class="wrap"><h2>Kind words</h2><div class="quotes band" style="background:none"><div class="quote"><p>“The red velvet was gone in ten minutes. Everyone asked where it was from.”</p><b>Ananya S.</b></div><div class="quote"><p>“They matched my reference photo perfectly for my daughter’s birthday.”</p><b>Rahul V.</b></div><div class="quote"><p>“Easy to order, and the pickup was on time. Lovely people.”</p><b>Priya S.</b></div></div><p class="note">Sample testimonials for demo.</p></div></section>
+<section class="band"><div class="wrap"><h2>On Instagram</h2><div class="insta">${[0,1,4,6,9,10].map(i=>cakeSVG(CAKES[i])).join("")}</div><p class="note">Placeholder gallery. Real photos can be added later.</p></div></section>
+<section><div class="wrap"><h2>Visit us</h2><p>${BRAND.addr}<br>${BRAND.hours}<br>${BRAND.phone}</p><a class="btn" href="https://wa.me/${BRAND.wa}" target="_blank" rel="noopener">Chat on WhatsApp</a></div></section>`)}
+function cakes(){return shell(`<section><div class="wrap"><h1 style="font-size:3.2rem">Our cakes</h1><p class="note">All prices are demo prices that the owner can change.</p><div class="grid">${CAKES.filter(c=>c.on).map(card).join("")}</div></div></section>`)}
+const OPT={flavour:["Chocolate","Vanilla","Strawberry","Pineapple","Red Velvet","Butterscotch","Black","White"],weight:["500 g","1 kg","1.5 kg","2 kg","3 kg"],design:["Round","Heart","Square","Two-tier","Photo","Designer"],occ:["Birthday","Anniversary","Wedding","Baby shower","Other"]};
+const COL={"Blush Pink":"#F7C4CB","Cream":"#FFF3DD","Chocolate":"#5B3A2E","Rose":"#D98E94","Lilac":"#D9C7EE","Sky":"#BFE0F0"};
+const chips=(k)=>`<div class="chips">${OPT[k].map(v=>`<button type="button" class="chip ${ST.custom[k]==v?"on":""}" onclick="setC('${k}','${v}')">${v}</button>`).join("")}</div>`;
+function setC(k,v){const y=scrollY;ST.custom[k]=v;draw();scrollTo(0,y)}
+function customize(){const c=ST.custom;const prev=Object.assign({},CAKES[0],{name:"Your cake preview",bg:"#F4D9D6",style:c.design=="Two-tier"?3:c.occ=="Birthday"?2:1});
+return shell(`<section><div class="wrap"><h1 style="font-size:3.2rem">Customize your cake</h1><div class="two"><div class="card">
+<div class="field"><span class="lab">Flavour</span>${chips("flavour")}</div><div class="field"><span class="lab">Weight</span>${chips("weight")}</div><div class="field"><span class="lab">Design</span>${chips("design")}</div>
+<div class="field"><span class="lab">Colour</span><div class="chips">${Object.entries(COL).map(([n,h])=>`<button type="button" class="sw ${c.colour==n?"on":""}" style="background:${h}" aria-label="${n}" title="${n}" onclick="setC('colour','${n}')"></button>`).join("")}</div></div>
+<div class="field"><label for="cm">Message on cake</label><input id="cm" type="text" maxlength="30" placeholder="e.g. Happy Birthday Riya" value="${c.msg}" oninput="ST.custom.msg=this.value;sumUp()"></div>
+<div class="field"><span class="lab">Occasion</span>${chips("occ")}</div>
+<div class="field"><label for="cd">Required date</label><input id="cd" type="date" value="${c.date}" onchange="ST.custom.date=this.value;sumUp()"></div>
+<div class="field"><label for="ct">Preferred pickup time</label><select id="ct" onchange="ST.custom.time=this.value;sumUp()"><option value="">Choose a time</option>${["10:00 am","12:00 pm","2:00 pm","4:00 pm","6:00 pm"].map(t=>`<option ${c.time==t?"selected":""}>${t}</option>`).join("")}</select></div>
+<div class="field"><label for="cf">Reference image (optional)</label><input id="cf" type="file" accept="image/*" onchange="ST.custom.file=this.files[0]?this.files[0].name:'';sumUp()"></div></div>
+<aside class="card sum">${cakeSVG(prev,{frost:COL[c.colour]})}<h3 style="margin-top:14px">Order summary</h3><dl id="sum"></dl><div class="demo">Final pricing for customized cakes will be confirmed by our bakery team.</div><button class="btn" style="width:100%" onclick="sendC()">Send customization request</button></aside></div></div></section>`)}
+function sumUp(){const c=ST.custom,e=$("#sum");if(e)e.innerHTML=[["Flavour",c.flavour],["Weight",c.weight],["Design",c.design],["Colour",c.colour],["Message",c.msg||"None"],["Occasion",c.occ],["Date",c.date||"Not chosen"],["Pickup time",c.time||"Not chosen"],["Reference image",c.file||"None"]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}
+function sendC(){modal(`<h3>Demo only</h3><p>This is a demo, so nothing was sent. In the real website, your request would go to the bakery team, who would confirm the final price with you.</p>`)}
+function book(){return shell(`<section><div class="wrap"><h1 style="font-size:3.2rem">Book a pickup</h1><p>We are pickup only. Choose a day and time that suits you.</p><div class="card" style="max-width:640px">
+<div class="field"><label for="bd">Pickup date</label><input id="bd" type="date"></div>
+<div class="field"><span class="lab">Available time slots (sample)</span><div class="chips">${["10:00 am","12:00 pm","2:00 pm","4:00 pm","6:00 pm"].map((t,i)=>`<button type="button" class="chip ${ST.slot==t?"on":""}" ${i==2?"disabled style='opacity:.4;text-decoration:line-through'":""} onclick="ST.slot='${t}';draw()">${t}</button>`).join("")}</div></div>
+<div class="field"><label for="bn">Your name</label><input id="bn" type="text"></div><div class="field"><label for="bp">Phone number</label><input id="bp" type="tel"></div>
+<div class="field"><label for="bi">Special instructions</label><textarea id="bi"></textarea></div>
+<div class="demo">Demo only. No booking or payment is made.</div><button class="btn" onclick="modal('<h3>Demo only</h3><p>Your request was not sent because this is a demo. The real site will send it to the bakery for approval.</p>')">Submit Booking Request</button></div></div></section>`)}
+/* ===== OWNER VIEWS ===== */
+const counts=()=>({n:ORDERS.filter(o=>o.st=="New Request").length,p:ORDERS.filter(o=>o.st=="Waiting for Approval").length,c:ORDERS.filter(o=>o.st=="Confirmed").length,u:ORDERS.filter(o=>["Confirmed","Preparing","Ready for Pickup"].includes(o.st)).length});
+function ashell(t,inner){return `<div class="ahead"><div class="wrap">${logo()}<a class="btn sm" href="#home">View website</a></div></div><div class="wrap">${t?`<button class="back" onclick="location.hash='admin'">← Back to home</button><h2>${t}</h2>`:""}${inner}</div><p class="note" style="text-align:center;padding:30px">Owner area · demo data only</p>`}
+function admin(){const k=counts();const A=[["orders","📋","View New Orders"],["manage","🎂","Manage Cakes"],["customers","👥","Customer Details"],["calendar","📅","Pickup Calendar"],["prices","💰","Update Prices"],["info","🏪","Business Information"]];
+return ashell("",`<h1 style="margin-top:26px">WELCOME BACK!</h1><h3>Today’s Overview</h3><div class="stats">${[["New Orders",k.n],["Pending Requests",k.p],["Confirmed Orders",k.c],["Upcoming Pickups",k.u],["Total Customers",CUSTS.length]].map(s=>`<div class="stat"><b>${s[1]}</b>${s[0]}</div>`).join("")}</div><div class="acards">${A.map(a=>`<a class="acard" href="#${a[0]}"><span>${a[1]}</span>${a[2]}</a>`).join("")}</div>`)}
+function btns(o){const b=(c,l,f)=>`<button class="abtn ${c}" onclick="${f}">${l}</button>`;let x="";
+if(["New Request","Waiting for Approval"].includes(o.st))x=b("g","ACCEPT ORDER",`setS('${o.id}','Confirmed')`)+b("r","REJECT ORDER",`setS('${o.id}','Rejected')`);
+if(["Confirmed","Preparing"].includes(o.st))x=b("n","MARK AS READY",`setS('${o.id}','Ready for Pickup')`);
+if(o.st=="Ready for Pickup")x=b("g","MARK AS COMPLETED",`setS('${o.id}','Completed')`);
+return x+b("l","VIEW DETAILS",`view('${o.id}')`)}
+function setS(id,s){ORDERS.find(o=>o.id==id).st=s;draw();toast("Done. Order "+id+" is now: "+s)}
+function view(id){const o=ORDERS.find(o=>o.id==id);modal(`<h3>${o.id} · ${o.cake}</h3><p><b>${o.cust}</b><br>${o.ph}</p><p>${o.opt}</p><p>Pickup: ${o.date}, ${o.time}<br>Advance: ${o.adv}</p><span class="pill ${SC[o.st]}">${o.st}</span>`)}
+function orders(){const F=["All","New Request","Waiting for Approval","Confirmed","Preparing","Ready for Pickup","Completed"];const L=ORDERS.filter(o=>ST.ofilter=="All"||o.st==ST.ofilter);
+return ashell("Orders",`<div class="chips" style="margin-bottom:18px">${F.map(f=>`<button class="chip ${ST.ofilter==f?"on":""}" onclick="ST.ofilter='${f}';draw()">${f}</button>`).join("")}</div>${L.map(o=>`<div class="order"><div class="hd"><h3 style="margin:0">${o.id} · ${o.cake}</h3><span class="pill ${SC[o.st]}">${o.st}</span></div><div class="info"><div><small>Customer</small>${o.cust}</div><div><small>Phone</small>${o.ph}</div><div><small>Customization</small>${o.opt}</div><div><small>Pickup</small>${o.date}, ${o.time}</div><div><small>Advance payment</small>${o.adv}</div></div><div class="row" style="margin:0">${btns(o)}</div></div>`).join("")||"<p>No orders here.</p>"}`)}
+function customers(){const q=ST.q.toLowerCase();const L=CUSTS.filter(c=>c[0].toLowerCase().includes(q)||c[1].replace(/\s/g,"").includes(q.replace(/\s/g,"")));
+return ashell("Customer Details",`<input type="text" id="sq" placeholder="Search by name or phone number" value="${ST.q}" oninput="ST.q=this.value;draw();const e=$('#sq');e.focus();e.setSelectionRange(99,99)" style="font-size:1.1rem;margin-bottom:18px">${L.map(c=>{const h=ORDERS.filter(o=>o.cust==c[0]);return `<div class="order"><div class="hd"><h3 style="margin:0">${c[0]}</h3><span>${c[1]}</span></div><div class="info"><div><small>Total orders</small>${h.length||1}</div><div><small>Last order</small>${h[0]?h[0].date:"2026-11-28"}</div></div><details><summary style="cursor:pointer;font-weight:700">Order history</summary>${h.length?h.map(o=>`<p>${o.id} · ${o.cake} · ${o.st}</p>`).join(""):"<p>Birthday Special · Completed</p>"}</details></div>`}).join("")||"<p>No customer found.</p>"}`)}
+function calendar(){const U=ORDERS.filter(o=>["Confirmed","Preparing","Ready for Pickup"].includes(o.st)).sort((a,b)=>a.date.localeCompare(b.date));const g={};U.forEach(o=>(g[o.date]=g[o.date]||[]).push(o));
+return ashell("Pickup Calendar",Object.keys(g).map(d=>`<h3>${d}</h3>${g[d].map(o=>`<div class="order"><b>${o.time}</b> · ${o.cust} · ${o.cake} <span class="pill ${SC[o.st]}">${o.st}</span></div>`).join("")}`).join("")||"<p>No pickups coming up.</p>")}
+function manage(){return ashell("Manage Cakes",`<p>Turn a cake off to hide it from the website.</p>${CAKES.map(c=>`<div class="order hd"><h3 style="margin:0">${c.name}</h3><button class="abtn ${c.on?"g":"l"}" onclick="CAKES[${c.id}].on=!CAKES[${c.id}].on;draw()">${c.on?"Showing on website":"Hidden"}</button></div>`).join("")}`)}
+function prices(){return ashell("Update Prices",`<p>Type a new price, then tap Save.</p><div class="tw"><table class="t">${CAKES.map(c=>`<tr><td>${c.name}</td><td>₹ <input class="price-in" type="text" inputmode="numeric" id="pr${c.id}" value="${c.price}"></td></tr>`).join("")}</table></div><p><button class="abtn g" onclick="CAKES.forEach(c=>{const v=parseInt($('#pr'+c.id).value);if(v>0)c.price=v});toast('Saved. New prices will show on the website.')">SAVE PRICES</button></p>`)}
+function info(){return ashell("Business Information",`<div class="card"><div class="field"><label>Shop name</label><input type="text" id="bn1" value="${BRAND.name}"></div><div class="field"><label>Phone</label><input type="text" id="bn2" value="${BRAND.phone}"></div><div class="field"><label>Opening hours</label><input type="text" id="bn3" value="${BRAND.hours}"></div><div class="field"><label>Address</label><input type="text" id="bn4" value="${BRAND.addr}"></div><button class="abtn g" onclick="BRAND.name=$('#bn1').value;BRAND.phone=$('#bn2').value;BRAND.hours=$('#bn3').value;BRAND.addr=$('#bn4').value;toast('Saved. The website now shows your new details.')">SAVE</button></div>`)}
+/* ===== ROUTER ===== */
+const V={home,cakes,customize,book,admin,orders,manage,prices,customers,calendar,info};
+function draw(){const r=route();document.body.className=ADMIN.includes(r)?"admin":"";$("#root").innerHTML=(V[r]||home)();if(r=="customize")sumUp()}
+addEventListener("hashchange",()=>{draw();scrollTo(0,0)});draw();
+</script>
+</body>
+</html>
